@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENTOZZ | Adventure Outdoors</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --orange:#ff7417;
+  --black:#151613;
+  --panel:#20211d;
+  --white:#fff;
+}
+
+body{
+  height:100dvh;
+  overflow:hidden;
+  background:#111;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+/* BACKGROUND VIDEO */
+
+.video-background{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:#151515;
+  z-index:0;
+  pointer-events:none;
+}
+
+.video-background iframe{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100vw;
+  height:56.25vw;
+  min-width:177.78vh;
+  min-height:100vh;
+  transform:translate(-50%,-50%);
+  border:0;
+  pointer-events:none;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(
+    180deg,
+    rgba(0,0,0,.65),
+    transparent 35%,
+    rgba(0,0,0,.15) 55%,
+    rgba(0,0,0,.85)
+  );
+}
+
+/* HEADER */
+
+.header{
+  position:absolute;
+  top:25px;
+  left:20px;
+  right:20px;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:1000;
+  letter-spacing:3px;
+  color:var(--orange);
+}
+
+.logo span{
+  color:white;
+}
+
+.header-tag{
+  font-size:9px;
+  letter-spacing:1px;
+  padding:9px 12px;
+  border:1px solid #ffffff77;
+  border-radius:30px;
+  background:#0005;
+}
+
+/* PRODUCT DETAILS */
+
+.content{
+  position:absolute;
+  z-index:3;
+  left:22px;
+  bottom:145px;
+  max-width:340px;
+}
+
+.eyebrow{
+  color:var(--orange);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:13px;
+}
+
+.content h1{
+  font-size:clamp(40px,11vw,60px);
+  font-weight:1000;
+  line-height:.98;
+  letter-spacing:-2px;
+}
+
+.content h1 span{
+  color:var(--orange);
+}
+
+.content p{
+  margin-top:15px;
+  font-size:13px;
+  line-height:1.7;
+  color:#eee;
+}
+
+/* FIXED BUTTONS */
+
+.actions{
+  position:absolute;
+  z-index:5;
+  bottom:20px;
+  left:10px;
+  right:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+}
+
+.actions button{
+  padding:15px 3px;
+  border:0;
+  border-radius:9px;
+  background:var(--orange);
+  color:#17130f;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.actions button:nth-child(2){
+  background:white;
+}
+
+.actions button:nth-child(3){
+  background:#222;
+  border:1px solid #777;
+  color:white;
+}
+
+/* MODALS */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#000b;
+  justify-content:center;
+  align-items:flex-end;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.sheet{
+  width:100%;
+  max-width:500px;
+  max-height:85dvh;
+  overflow-y:auto;
+  padding:20px;
+  border-radius:22px 22px 0 0;
+  background:var(--panel);
+  animation:slide .25s ease;
+}
+
+@keyframes slide{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.sheet-head h3{
+  font-size:19px;
+}
+
+.close{
+  width:35px;
+  height:35px;
+  border:0;
+  border-radius:50%;
+  background:#383a34;
+  color:white;
+  font-size:21px;
+  cursor:pointer;
+}
+
+.muted{
+  color:#aaa;
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* CHAT */
+
+.chat-sheet{
+  height:73dvh;
+  max-height:650px;
+  display:flex;
+  flex-direction:column;
+}
+
+.chat-header{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding-bottom:15px;
+  border-bottom:1px solid #444;
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--orange);
+  color:#17130f;
+  font-weight:bold;
+}
+
+.online{
+  color:#71df8c;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.chat-close{
+  margin-left:auto;
+}
+
+.messages{
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:15px 0;
+}
+
+.message{
+  max-width:85%;
+  padding:12px;
+  border-radius:13px;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.retailer{
+  align-self:flex-start;
+  background:#363831;
+}
+
+.customer{
+  align-self:flex-end;
+  background:var(--orange);
+  color:#17130f;
+}
+
+.typing{
+  background:#363831;
+  align-self:flex-start;
+  padding:12px 17px;
+  border-radius:15px;
+  font-size:12px;
+  color:var(--orange);
+}
+
+.questions{
+  display:grid;
+  gap:8px;
+  border-top:1px solid #444;
+  padding-top:13px;
+}
+
+.questions button{
+  text-align:left;
+  background:#292b25;
+  color:#ffb37f;
+  border:1px solid #654126;
+  border-radius:9px;
+  padding:13px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* ORDER FORM */
+
+.field{
+  margin-bottom:12px;
+}
+
+.field label{
+  display:block;
+  color:#ddd;
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.field input{
+  width:100%;
+  padding:13px;
+  border:1px solid #555;
+  background:#2c2d28;
+  border-radius:8px;
+  color:white;
+  outline:none;
+  font-size:14px;
+}
+
+.field input:focus{
+  border-color:var(--orange);
+}
+
+.price-row{
+  padding:14px;
+  background:#333027;
+  border-radius:9px;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.primary{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:var(--orange);
+  color:#17130f;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* PAYMENT */
+
+.qr{
+  width:190px;
+  height:190px;
+  object-fit:contain;
+  padding:8px;
+  background:white;
+  display:block;
+  margin:20px auto;
+  border-radius:9px;
+}
+
+.center{
+  text-align:center;
+}
+
+.success{
+  margin-top:12px;
+  padding:13px;
+  background:#183923;
+  color:#8cf5a8;
+  border-radius:9px;
+  font-size:12px;
+}
+
+@media(min-width:700px){
+  .content{
+    left:8%;
+    bottom:150px;
+  }
+  .actions{
+    max-width:500px;
+    left:50%;
+    transform:translateX(-50%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND YOUTUBE VIDEO -->
+
+<div class="video-background">
+  <iframe
+    src="https://www.youtube.com/embed/6fIcRHbInX8?autoplay=1&mute=1&loop=1&playlist=6fIcRHbInX8&controls=0&disablekb=1&fs=0&playsinline=1"
+    title="RENTOZZ Adventure Background"
+    allow="autoplay; encrypted-media">
+  </iframe>
+</div>
+
+<div class="overlay"></div>
+
+<!-- HEADER -->
+
+<header class="header">
+  <div class="logo">RENT<span>OZZ.</span></div>
+  <div class="header-tag">EXPLORE THE WILD</div>
+</header>
+
+<!-- PRODUCT CONTENT -->
+
+<section class="content">
+  <div class="eyebrow">GEAR UP. GET OUT.</div>
+
+  <h1>
+    FIND YOUR<br>
+    <span>WILD.</span>
+  </h1>
+
+  <p>
+    Your next adventure is waiting.
+    Discover outdoor gear for camping,
+    hiking and unforgettable journeys.
+  </p>
+</section>
+
+<!-- THREE FIXED BUTTONS -->
+
+<div class="actions">
+  <button onclick="openChat()">Check Price</button>
+  <button onclick="openOrder()">Buy Now</button>
+  <button onclick="openWhatsApp()">Talk on WhatsApp</button>
+</div>
+
+<!-- CHAT MODAL -->
+
+<div class="modal" id="chatModal">
+  <div class="sheet chat-sheet">
+
+    <div class="chat-header">
+      <div class="avatar">R</div>
+
+      <div>
+        <b>RENTOZZ SUPPORT</b>
+        <div class="online">● Online now</div>
+      </div>
+
+      <button class="close chat-close"
+        onclick="closeModal('chatModal')">×</button>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="questions">
+      <button onclick="askQuestion(0)">
+        What colours are available?
+      </button>
+
+      <button onclick="askQuestion(1)">
+        What sizes are available?
+      </button>
+
+      <button onclick="askQuestion(2)">
+        Where is your offline store located?
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+
+<div class="modal" id="orderModal">
+  <div class="sheet">
+
+    <div class="sheet-head">
+      <h3>Your Adventure Order</h3>
+      <button class="close"
+        onclick="closeModal('orderModal')">×</button>
+    </div>
+
+    <div class="price-row">
+      <span>Camping Collection</span>
+      <b id="orderPrice"></b>
+    </div>
+
+    <form id="orderForm">
+
+      <div class="field">
+        <label>Full Name</label>
+        <input name="name" required placeholder="Your name">
+      </div>
+
+      <div class="field">
+        <label>Mobile Number</label>
+        <input name="mobile" type="tel"
+          pattern="[0-9]{10}" maxlength="10"
+          required placeholder="10 digit mobile number">
+      </div>
+
+      <div class="field">
+        <label>Address Line 1</label>
+        <input name="address1" required>
+      </div>
+
+      <div class="field">
+        <label>Address Line 2</label>
+        <input name="address2">
+      </div>
+
+      <div class="field">
+        <label>Address Line 3</label>
+        <input name="address3">
+      </div>
+
+      <div class="field">
+        <label>PIN Code</label>
+        <input name="pin" required pattern="[0-9]{6}" maxlength="6">
+      </div>
+
+      <div class="field">
+        <label>State</label>
+        <input name="state" required>
+      </div>
+
+      <button class="primary" type="submit">
+        Continue to Payment →
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal" id="paymentModal">
+  <div class="sheet">
+
+    <div class="sheet-head">
+      <h3>Complete Payment</h3>
+      <button class="close"
+        onclick="closeModal('paymentModal')">×</button>
+    </div>
+
+    <div class="price-row">
+      <span>Camping Collection × 1</span>
+      <b id="paymentPrice"></b>
+    </div>
+
+    <div class="center">
+      <p class="muted">Scan the merchant QR code</p>
+
+      <img id="qrImage" class="qr" alt="Demo payment QR">
+
+      <h2 id="paymentAmount"></h2>
+
+      <p class="muted">Manual payment verification</p>
+    </div>
+
+    <form id="paymentForm">
+      <div class="field">
+        <label>UTR / Transaction ID</label>
+        <input name="utr" required
+          placeholder="Enter transaction ID">
+      </div>
+
+      <button class="primary">
+        Submit Payment Details
+      </button>
+    </form>
+
+    <div id="paymentStatus"></div>
+
+  </div>
+</div>
+
+<script>
+
+/* =================================
+   RENTOZZ CONFIGURATION
+================================= */
+
+const CONFIG = {
+  brand: "RENTOZZ",
+  product: "Camping Collection",
+  price: 2499,
+  whatsapp: "919876543210",
+
+  colors: "Orange, Black and Olive Green",
+  sizes: "S, M, L, XL and XXL",
+
+  address: "RENTOZZ Outdoor Store, Main Market, Srinagar",
+
+  // Demo QR only. Replace with a genuine merchant QR.
+  qr: "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=DEMO-NOT-VALID"
+};
+
+const money = "₹" + CONFIG.price.toLocaleString("en-IN");
+
+document.getElementById("orderPrice").textContent = money;
+document.getElementById("paymentPrice").textContent = money;
+document.getElementById("paymentAmount").textContent = money;
+document.getElementById("qrImage").src = CONFIG.qr;
+
+
+/* =================================
+   MODAL CONTROLS
+================================= */
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+
+/* =================================
+   CHECK PRICE CHAT
+================================= */
+
+let chatStarted = false;
+let chatBusy = false;
+
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+  div.textContent = text;
+
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function retailerReply(text) {
+  chatBusy = true;
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.textContent = "● ● ●";
+
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    addMessage(text, "retailer");
+    chatBusy = false;
+  }, 1100);
+}
+
+function openChat() {
+  openModal("chatModal");
+
+  if (!chatStarted) {
+    chatStarted = true;
+
+    retailerReply(
+      `Hello! Welcome to RENTOZZ. The price of this product is ${money}. Ready for your next adventure?`
+    );
+  }
+}
+
+function askQuestion(index) {
+
+  if (chatBusy) return;
+
+  const questions = [
+    "What colours are available?",
+    "What sizes are available?",
+    "Where is your offline store located?"
+  ];
+
+  const answers = [
+    CONFIG.colors,
+    CONFIG.sizes,
+    CONFIG.address
+  ];
+
+  addMessage(questions[index], "customer");
+  retailerReply(answers[index]);
+}
+
+
+/* =================================
+   BUY NOW
+================================= */
+
+let orderData = {};
+
+function openOrder() {
+  openModal("orderModal");
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  orderData = Object.fromEntries(
+    new FormData(this).entries()
+  );
+
+  closeModal("orderModal");
+  document.getElementById("paymentStatus").textContent = "";
+  document.getElementById("paymentForm").reset();
+
+  openModal("paymentModal");
+
+});
+
+
+/* =================================
+   PAYMENT SUBMISSION
+================================= */
+
+document.getElementById("paymentForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const utr = new FormData(this).get("utr");
+
+  const status = document.getElementById("paymentStatus");
+
+  status.className = "success";
+
+  status.textContent =
+    "Demo submission received! Transaction ID: " +
+    utr +
+    ". Verification is pending. No actual payment has been verified.";
+
+  console.log("Demo order:", orderData);
+  console.log("Demo payment:", utr);
+
+});
+
+
+/* =================================
+   WHATSAPP ONLY
+================================= */
+
+function openWhatsApp() {
+
+  const greeting = encodeURIComponent(
+    "Hello RENTOZZ! I am interested in your outdoor adventure collection. Please share more details."
+  );
+
+  window.open(
+    `https://wa.me/${CONFIG.whatsapp}?text=${greeting}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+}
+
+
+/* =================================
+   CLOSE OUTSIDE MODALS
+================================= */
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+  modal.addEventListener("click", function(e) {
+
+    if (e.target === modal) {
+      modal.classList.remove("show");
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
